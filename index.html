@@ -1179,7 +1179,7 @@
         </div>
     </div>
 
-    <h2>KYK Yemek Menüsü • Kasım 2026</h2>
+    <h2>KYK Yemek Menüsü • Aralık 2026</h2>
 
     <div class="menu-tabs">
         <button id="tab-dinner" class="tab-btn active" onclick="switchMenu('dinner', event)">
@@ -1239,10 +1239,10 @@
 <div id="notice-overlay" class="modal-overlay">
     <div class="notice-modal-content">
         <button class="close-modal" onclick="closeNoticeModal()">×</button>
-        <div class="notice-icon-box">📢</div>
-        <h3 class="notice-title">Duyuru</h3>
-        <p class="notice-text">Aralık ayı için yeni liste bekleniyor, en yakın zamanda güncellenecek.</p>
-        <button class="notice-btn" onclick="closeNoticeModal()">Anladım</button>
+        <div class="notice-icon-box">🎉</div>
+        <h3 class="notice-title">Aralık Menüsü Güncellendi!</h3>
+        <p class="notice-text">Aralık 2026 yemek ve kahvaltı listesi sisteme yüklenmiştir. Günlük menüyü ve detayları inceleyebilirsiniz.</p>
+        <button class="notice-btn" onclick="closeNoticeModal()">Menüyü İncele ✨</button>
     </div>
 </div>
 
@@ -1276,77 +1276,79 @@
     let currentMode = 'dinner';
     let deferredPrompt = null;
 
-    // Gerçek Zamanlı Gün Belirleme (Kasım 2026 için)
+    // Gerçek Zamanlı Gün Belirleme (Aralık 2026 için)
     const todayDateObj = new Date();
     const todayNum = todayDateObj.getDate();
-    const activeToday = (todayNum >= 1 && todayNum <= 30) ? todayNum : 1;
+    const activeToday = (todayNum >= 1 && todayNum <= 31) ? todayNum : 1;
 
-    // Kasım 2026 Akşam Yemeği Verileri (1-30 Kasım Tam Liste)
+    // Aralık 2026 Akşam Yemeği Verileri (1-31 Aralık Tam Liste)
     const dinnerData = {
-        "1": { d: "Pazar", c: "Salçalı Mercimek Çorbası / Yayla Çorbası", a: "Beşamel Soslu Tavuk", s: "Mücver (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Haydari, Su", k: "926-1041" },
-        "2": { d: "Pazartesi", c: "Anadolu Çorba / Ezogelin Çorba", a: "Et Tantuni (Ekmek veya Lavaş İle)", s: "Mevsim Türlü", y: "Bulgur Pilavı", e: "Ayran / Şalgam Suyu, Su", k: "808-1130" },
-        "3": { d: "Salı", c: "Domates Çorba / Yoğurt Çorba", a: "Çıtır Tavuk Burger (Patates Kızartması İle)", s: "Karışık Kızartma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Ayran, Su", k: "1031-1244" },
-        "4": { d: "Çarşamba", c: "Salçalı Şehriye Çorba / Toyga Çorba", a: "Soslu Mitite Köfte / Tavuk Sote", s: "Karnabahar Kızartma (Yoğurt İle)", y: "Mantı (Sos / Yoğurt İle)", e: "Muhallebili Kadayıf Tatlısı, Su", k: "1156-1206" },
-        "5": { d: "Perşembe", c: "Tarhana Çorba / Sebze Çorba", a: "Kemikli Tavuk Pirzola (Elma Dilim Patates İle)", s: "Kuru Fasulye Yemeği", y: "Sebzeli Bulgur Pilavı", e: "Havuç Aysberg Salata, Su", k: "810-950" },
-        "6": { d: "Cuma", c: "Ezogelin Çorba / Düğün Çorba", a: "Nohut Yemeği", s: "Taze Fasulye", y: "Pirinç Pilavı", e: "Cevizli Baklava, Su", k: "1146-1347" },
-        "7": { d: "Cumartesi", c: "Salçalı Mercimek Çorba / Yayla Çorba", a: "Kemiksiz İncik Külbastı (Küp Patates İle)", s: "Karışık Dolma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Meyveli Pasta, Su", k: "1220-1438" },
-        "8": { d: "Pazar", c: "Domates Çorba / Anadolu Çorba", a: "Ekmek Arası Köfte / Tavuk Izgara (Patates İle)", s: "Patates Graten", y: "Yeşil Mercimekli Bulgur Pilavı", e: "Ayran, Su", k: "950-1145" },
-        "9": { d: "Pazartesi", c: "Mercimek Çorba / Tarhana Çorba", a: "Kuşbaşılı Patlıcan Kebabı / Tavuk Sote", s: "Barbunya Yemeği", y: "Pirinç Pilavı", e: "Karışık Salata, Su", k: "916-994" },
-        "10": { d: "Salı", c: "Sebze Çorba / Mahluta Çorba", a: "Köri Soslu Tavuk", s: "Çıtır Karnabahar (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Havuç Tarator, Su", k: "963-1136" },
-        "11": { d: "Çarşamba", c: "Tavuksuyu Çorba / Ezogelin Çorba", a: "Kuru Fasulye Yemeği", s: "İmambayıldı", y: "Garnitürlü Pirinç Pilavı", e: "Haşhaşlı Revani, Su", k: "1202-1356" },
-        "12": { d: "Perşembe", c: "Mercimek Çorba / Domates Çorba", a: "Çıtır Tavuk (Küp Patates İle)", s: "Taze Fasulye", y: "Bulgur Pilavı", e: "Ege Salata, Su", k: "930-1259" },
-        "13": { d: "Cuma", c: "Tarhana Çorba / Sebze Çorba", a: "Izgara Köfte (Izgara Sebze İle) / Tavuk Külbastı", s: "Mücver (Yoğurt İle)", y: "Pirinç Pilavı", e: "Ayran veya Meyve Suyu, Su", k: "822-1151" },
-        "14": { d: "Cumartesi", c: "Ezogelin Çorba / Şehriye Çorba", a: "Tavuk Fajita", s: "Karışık Dolma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Triliçe, Su", k: "1261-1350" },
-        "15": { d: "Pazar", c: "Salçalı Mercimek Çorba / Mantar Çorba", a: "Çoban Kavurma / Patates-Havuçlu Tavuk Baget", s: "Sebze Sote", y: "Arpa Şehriyeli Pirinç Pilavı", e: "Yoğurtlu Köz Biber, Su", k: "786-1151" },
-        "16": { d: "Pazartesi", c: "Domates Çorbası / Sebze Çorbası", a: "Tavuk Tantuni (Ekmek veya Lavaş İle)", s: "Lahana Sarması (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Ege Salata, Su", k: "1013-1111" },
-        "17": { d: "Salı", c: "Ezogelin Çorbası / Toyga Çorbası", a: "İzmir Köfte / Sebzeli Fırın Tavuk", s: "Nohut Yemeği", y: "Pirinç Pilavı", e: "Tahinli Kabak Tatlısı, Su", k: "1127-1164" },
-        "18": { d: "Çarşamba", c: "Yüksük Çorbası / Mercimek Çorbası", a: "Beşamel Soslu Tavuk", s: "Ispanak Yemeği (Yoğurt İle)", y: "Cevizli Erişte", e: "Akdeniz Salata, Su", k: "1055-1188" },
-        "19": { d: "Perşembe", c: "Yayla Çorbası / Tarhana Çorbası", a: "Akçaabat Köfte (Fırın Sebze İle) / El Yapımı Şnitzel", s: "Karnabahar Kızartması (Yoğurt İle)", y: "Sebzeli Bulgur Pilavı", e: "Ayran, Su", k: "1037-1204" },
-        "20": { d: "Cuma", c: "Tavuksuyu Çorba / Mahluta Çorbası", a: "Kuru Fasulye Yemeği", s: "Karışık Sebze Graten", y: "Şehriyeli Pirinç Pilavı", e: "Cevizli Kadayıf, Su", k: "1110-1252" },
-        "21": { d: "Cumartesi", c: "Ezogelin Çorbası / Sebze Çorbası", a: "Tavuk Şiş (Küp Patates Kızartması İle)", s: "Biber Dolma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Pembe Sultan, Su", k: "1041-1209" },
-        "22": { d: "Pazar", c: "Domates Çorbası / Arpa Şehriye Çorbası", a: "Etli Belen Tava / Tavuklu Belen Tava", s: "İmambayıldı", y: "Domatesli Bulgur Pilavı", e: "Kıvırcık Salata, Su", k: "954-1113" },
-        "23": { d: "Pazartesi", c: "Tarhana Çorbası / Çeşminigar Çorbası", a: "Tavuk Sote", s: "Nohut Yemeği", y: "Pirinç Pilavı", e: "Mozaik Pasta, Su", k: "1220-1330" },
-        "24": { d: "Salı", c: "Toyga Çorbası / Mahluta Çorbası", a: "Et Hamburger (El Yapımı Hamburger Köftesi + Patates)", s: "Taze Fasulye Yemeği", y: "Makarna Çeşidi (Sos İle)", e: "Ayran / Meyve Suyu / Şalgam, Su", k: "900-1244" },
-        "25": { d: "Çarşamba", c: "Yayla Çorbası / Ezogelin Çorbası", a: "Hünkar Beğendi / Beşamel Soslu Tavuk", s: "Sebze Sote", y: "Bahar Pilavı", e: "Biber Tarator, Su", k: "846-1080" },
-        "26": { d: "Perşembe", c: "Yüksük Çorbası / Şehriye Çorbası", a: "Tavuk Çökertme", s: "Lahana Sarması (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Karışık Salata, Su", k: "1051-1284" },
-        "27": { d: "Cuma", c: "Düğün Çorbası / Tarhana Çorbası", a: "Nohut Yemeği", s: "Karışık Sebze Graten", y: "Pirinç Pilavı", e: "Kalburabastı, Su", k: "1122-1284" },
-        "28": { d: "Cumartesi", c: "Mercimek Çorbası / Domates Çorbası", a: "Tas Kebabı / Köri Soslu Tavuk", s: "Mücver (Yoğurt İle)", y: "Sebzeli Bulgur Pilavı", e: "Yoğurt, Su", k: "972-1133" },
-        "29": { d: "Pazar", c: "Yayla Çorbası / Yüksük Çorbası", a: "Kemikli Tavuk Pirzola", s: "Fellah Köfte", y: "Mantı (Sos / Yoğurt İle)", e: "Piyaz Çeşidi, Su", k: "956-1127" },
-        "30": { d: "Pazartesi", c: "Sebze Çorbası / Ezogelin Çorbası", a: "Tire Köfte (Pide + Fırın Biber/Soğan) / Tavuk Çökertme", s: "Kuru Fasulye Yemeği", y: "Şehriyeli Pirinç Pilavı", e: "Haydari, Su", k: "800-1014" }
+        "1": { d: "Salı", c: "Tarhana Çorba / Yoğurt Çorba", a: "Çıtır Tavuk Burger (Patates Kızartması İle)", s: "Karnabahar Kızartması", y: "Fırın Makarna", e: "Kaşık Salata / Ayran, Su", k: "1055-1235" },
+        "2": { d: "Çarşamba", c: "Düğün Çorba / Salçalı Mercimek Çorba", a: "Kurufasulye Yemeği", s: "İmambayıldı", y: "Arpa Şehriyeli Pirinç Pilavı", e: "Cevizli Baklava, Turşu, Su", k: "1185-1325" },
+        "3": { d: "Perşembe", c: "Salçalı Şehriye Çorbası / Sebze Çorba", a: "İzmir Köfte / Tavuk Kavurma", s: "Karışık Kızartma (Yoğurt İle)", y: "Nohutlu Bulgur Pilavı", e: "Havuç Aysberg Salata, Su", k: "920-1080" },
+        "4": { d: "Cuma", c: "Ezogelin Çorba / Yayla Çorba", a: "El Yapımı Tavuk Şnitzel", s: "Karışık Dolma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Cacık, Su", k: "1055-1225" },
+        "5": { d: "Cumartesi", c: "Salçalı Mercimek Çorba / Anadolu Çorba", a: "Et Tantuni (Ekmek veya Lavaş İle)", s: "Mevsim Türlü", y: "Bulgur Pilavı", e: "Piyaz Çeşidi, Su", k: "1000-1170" },
+        "6": { d: "Pazar", c: "Domates Çorba / Çeşminigar Çorba", a: "Kemiksiz İncik Külbastı (Küp Patates İle)", s: "Karışık Sebze Graten", y: "Sade Pirinç Pilavı", e: "Çikolatalı Yaş Pasta, Su", k: "1200-1320" },
+        "7": { d: "Pazartesi", c: "Tarhana Çorba / Tavuksuyu Çorba", a: "Nohut Yemeği", s: "Taze Fasulye Yemeği", y: "Şehriyeli Bulgur Pilavı", e: "Yoğurt veya Turşu, Tulumba Tatlısı, Su", k: "1355-1440" },
+        "8": { d: "Salı", c: "Salçalı Şehriye Çorba / Toyga Çorba", a: "Beşamel Soslu Tavuk", s: "Mücver (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Yoğurtlu Mor Lahana Salatası, Su", k: "935-1040" },
+        "9": { d: "Çarşamba", c: "Domates Çorba / Mercimek Çorba", a: "Et Çökertme Kebabı / Tavuk Çökertme", s: "Kış Kızartma (Karnabahar, Havuç, Kapya Biber - Yoğurt İle)", y: "Şehriyeli Pirinç Pilavı", e: "Supangle, Su", k: "1205-1305" },
+        "10": { d: "Perşembe", c: "Ezogelin Çorba / Anadolu Çorba", a: "Çıtır Tavuk (Patates Kızartması İle)", s: "Karışık Dolma (Yoğurt İle)", y: "Makarna Çeşidi (Sos İle)", e: "Ege Salata, Su", k: "1110-1270" },
+        "11": { d: "Cuma", c: "Yüksük Çorba / Yayla Çorba", a: "Manisa Kebabı / Tavuk Fajita", s: "Sade Patates Yemeği / Pirinçli Havuçlu Pırasa Yemeği", y: "Şehriyeli Pirinç Pilavı", e: "Ayran veya Meyve Suyu, Su", k: "980-1180" },
+        "12": { d: "Cumartesi", c: "Tarhana Çorba / Sebze Çorbası", a: "Tavuk Tantuni (Ekmek veya Lavaş İle)", s: "Karışık Kızartma (Sos İle) / Bamya Yemeği", y: "Mantı (Yoğurt ve Sos İle)", e: "Karışık Salata, Su", k: "960-1065" },
+        "13": { d: "Pazar", c: "Salçalı Mercimek Çorbası / Yoğurt Çorbası", a: "Hünkar Beğendi / Beğendili Tavuk", s: "Ispanak Yemeği", y: "Garnitürlü Pirinç Pilavı", e: "Haydari, Su", k: "880-1120" },
+        "14": { d: "Pazartesi", c: "Domates Çorba / Toyga Çorba", a: "Mantarlı Tavuk Sote", s: "Çıtır Karnabahar (Yoğurt İle)", y: "Fırın Makarna", e: "Akdeniz Salata, Su", k: "1025-1125" },
+        "15": { d: "Salı", c: "Mahluta Çorba / Tavuk Suyu Çorba", a: "Terbiyeli Sulu Köfte / Sebzeli Fırın Baget", s: "Kuru Fasulye", y: "Sade Pirinç Pilavı", e: "Havuç Tarator, Su", k: "840-1270" },
+        "16": { d: "Çarşamba", c: "Ezogelin Çorbası / Yayla Çorbası", a: "Tavuk Şiş (Küp Patates İle)", s: "İmambayıldı", y: "Makarna (Yoğurt veya Sos İle)", e: "Cevizli Ayva Tatlısı, Su", k: "1135-1300" },
+        "17": { d: "Perşembe", c: "Tarhana Çorbası / Sebze Çorbası", a: "Tire Köfte (Pide + Domates + Fırın Biber + Soğan)", s: "Taze Fasulye Yemeği / Bezelye Yemeği", y: "Domatesli Bulgur Pilavı", e: "Ayran, Su", k: "820-1010" },
+        "18": { d: "Cuma", c: "Düğün Çorbası / Domates Çorbası", a: "Nohut Yemeği", s: "Karışık Sebze Graten", y: "Şehriyeli Pirinç Pilavı", e: "Cevizli Kadayıf, Turşu, Su", k: "1145-1280" },
+        "19": { d: "Cumartesi", c: "Mercimek Çorbası / Salçalı Şehriye Çorbası", a: "Beşamel Soslu Tavuk", s: "Karışık Sarma (Yoğurt İle)", y: "Cevizli Erişte", e: "Pembe Sultan, Su", k: "1050-1180" },
+        "20": { d: "Pazar", c: "Toyga Çorbası / Yüksük Çorbası", a: "Et Tirit / Tavuk Tirit", s: "Sebze Sote", y: "Sebzeli Bulgur Pilavı", e: "Ayran, Su", k: "835-1310" },
+        "21": { d: "Pazartesi", c: "Ezogelin Çorbası / Yoğurt Çorbası", a: "Köri Soslu Tavuk", s: "Mücver (Yoğurt İle) / Yeşil Mercimek Yemeği", y: "Makarna (Sos İle)", e: "Browni, Su", k: "1025-1330" },
+        "22": { d: "Salı", c: "Domates Çorbası / Sebze Çorbası", a: "Çoban Kavurma / Tavuk Kavurma", s: "Kuru Fasulye Yemeği", y: "Arpa Şehriyeli Pirinç Pilavı", e: "Havuç Tarator, Su", k: "815-1140" },
+        "23": { d: "Çarşamba", c: "Tarhana Çorbası / Mercimek Çorbası", a: "Kemikli Tavuk Pirzola (Elma Dilim Patates İle)", s: "Ispanak Yemeği (Yoğurt İle)", y: "Şehriyeli Bulgur Pilavı", e: "Karışık Salata, Su", k: "900-1095" },
+        "24": { d: "Perşembe", c: "Yayla Çorbası / Mahluta Çorbası", a: "Et Hamburger (El Yapımı Hamburger Köftesi + Patates)", s: "Karnabahar Kızartması (Yoğurt İle)", y: "Makarna (Sos İle)", e: "Haydari, Su", k: "1050-1195" },
+        "25": { d: "Cuma", c: "Tavuksuyu Çorba / Ezogelin Çorbası", a: "Nohut Yemeği", s: "Karışık Kızartma (Yoğurt İle)", y: "Şehriyeli Pirinç Pilavı", e: "Yoğurt, Portakallı Revani, Su", k: "1315-1430" },
+        "26": { d: "Cumartesi", c: "Sebze Çorbası / Yüksük Çorbası", a: "Tavuk Tantuni (Ekmek veya Lavaş İle)", s: "Lahana Sarması (Yoğurt İle)", y: "Makarna (Sos İle)", e: "Yoğurtlu Rus Salatası, Su", k: "1025-1335" },
+        "27": { d: "Pazar", c: "Mercimek Çorbası / Domates Çorbası", a: "Tas Kebabı / Tavuk Sote", s: "Mevsim Türlü", y: "Sebzeli Bulgur Pilavı", e: "Mısırlı Aysberg Salata, Su", k: "940-1105" },
+        "28": { d: "Pazartesi", c: "Toyga Çorbası / Mahluta Çorbası", a: "Ekmek Arası Köfte / Ekmek Arası Tavuk Izgara (Patates İle)", s: "Karışık Sebze Graten", y: "Erişte", e: "Ayran veya Meyve Suyu, Su", k: "940-1125" },
+        "29": { d: "Salı", c: "Tavuksuyu Çorba / Ezogelin Çorbası", a: "Kurufasulye Yemeği", s: "Mücver (Yoğurt İle) / Bezelye Yemeği", y: "Arpa Şehriyeli Pirinç Pilavı", e: "Turşu, Cevizli Baklava, Su", k: "1240-1375" },
+        "30": { d: "Çarşamba", c: "Düğün Çorba / Tarhana Çorbası", a: "Sebzeli Fırın Tavuk", s: "Karışık Dolma (Yoğurt İle)", y: "Makarna (Sos İle)", e: "Brokoli Salatası / Ege Salata, Su", k: "1055-1080" },
+        "31": { d: "Perşembe", c: "Mercimek Çorbası / Yayla Çorbası", a: "Et Hamburger / Çıtır Tavuk Burger (Patates İle)", s: "Kuru Fasulye Yemeği", y: "Şehriyeli Pirinç Pilavı", e: "Cevizli Soğuk Baklava, Su", k: "1095-1375" }
     };
 
-    // Kasım 2026 Kahvaltı Verileri (1-30 Kasım Tam Liste)
+    // Aralık 2026 Kahvaltı Verileri (1-31 Aralık Tam Liste)
     const breakfastData = {
-        "1": { d: "Pazar", a: "Peynirli Omlet", s: "Pişi + Sebze Söğüş", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "1035" },
-        "2": { d: "Pazartesi", a: "Haşlanmış Yumurta", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Çikolatalı / Sosisli Milföy", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
-        "3": { d: "Salı", a: "Kaşarlı Omlet", s: "Menemen Sosu", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "935" },
-        "4": { d: "Çarşamba", a: "Haşlanmış Yumurta", s: "Sosis Kızartma", y: "Peynirli / Ispanaklı Börek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "875" },
-        "5": { d: "Perşembe", a: "Sucuklu Omlet", s: "Karışık Kızartma", y: "Simit", e: "Krem Peynir, Zeytin, Ekmek, Çay", k: "1075" },
-        "6": { d: "Cuma", a: "Haşlanmış Yumurta", s: "Haşlanmış Patates + Domates-Salatalık", y: "Karışık Pizza", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "907" },
-        "7": { d: "Cumartesi", a: "Menemen", s: "Pişi + Sebze Söğüş", y: "Zeytinli / Peynirli Açma", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "935" },
-        "8": { d: "Pazar", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Pankek + Sürülebilir Çikolata / Reçel / Bal / Tahin Pekmez", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "945" },
-        "9": { d: "Pazartesi", a: "Sade Omlet", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1030" },
-        "10": { d: "Salı", a: "Haşlanmış Yumurta", s: "Salçalı Sosis", y: "Peynirli / Ispanaklı Börek", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "895" },
-        "11": { d: "Çarşamba", a: "Peynirli Omlet", s: "Fırında Peynirli Domates", y: "Zeytinli / Peynirli / Sade Açma", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "935" },
-        "12": { d: "Perşembe", a: "Haşlanmış Yumurta", s: "Patates Kızartması / Fırın Patates", y: "Pişi + Domates-Salatalık", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
-        "13": { d: "Cuma", a: "Menemen", s: "Patates Salatası / Patates Kavurması", y: "Simit", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "835" },
-        "14": { d: "Cumartesi", a: "Haşlanmış Yumurta", s: "Sütlü Biber", y: "Peynirli / Çikolatalı / Sosisli Milföy", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "725" },
-        "15": { d: "Pazar", a: "Sucuklu Omlet", s: "Haşlanmış Patates", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "950" },
-        "16": { d: "Pazartesi", a: "Haşlanmış Yumurta", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "1000" },
-        "17": { d: "Salı", a: "Peynirli Omlet", s: "Menemen Sosu", y: "Simit", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "915" },
-        "18": { d: "Çarşamba", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Karışık Pizza", e: "Krem Peynir, Zeytin, Ekmek, Çay", k: "977" },
-        "19": { d: "Perşembe", a: "Sade Omlet", s: "Sosis Kızartma + Domates-Salatalık", y: "Pankek + Reçel / Çikolata / Bal / Pekmez", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "820" },
-        "20": { d: "Cuma", a: "Haşlanmış Yumurta", s: "Karışık Kızartma", y: "Zeytinli / Peynirli / Sade Açma", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "1000" },
-        "21": { d: "Cumartesi", a: "Kaşarlı Omlet", s: "Patates Salatası / Patates Kavurması", y: "Peynirli / Çikolatalı / Sosisli Milföy", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
-        "22": { d: "Pazar", a: "Haşlanmış Yumurta", s: "Kek", y: "Peynirli / Ispanaklı Börek", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "790" },
-        "23": { d: "Pazartesi", a: "Peynirli Omlet", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1115" },
-        "24": { d: "Salı", a: "Haşlanmış Yumurta", s: "Salçalı Sosis", y: "Peynirli / Ispanaklı Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "895" },
-        "25": { d: "Çarşamba", a: "Sucuklu Omlet", s: "Ekmek Pizzası", y: "Mozaik Kek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
-        "26": { d: "Perşembe", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Zeytinli / Peynirli / Sade Açma", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "975" },
-        "27": { d: "Cuma", a: "Sade Omlet", s: "Haşlanmış Patates", y: "Pankek + Bal", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "785" },
-        "28": { d: "Cumartesi", a: "Haşlanmış Yumurta + Domates Salatalık", s: "Menemen Sosu", y: "Simit", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "750" },
-        "29": { d: "Pazar", a: "Menemen", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Çikolatalı / Sosisli Milföy", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "935" },
-        "30": { d: "Pazartesi", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "975" }
+        "1": { d: "Salı", a: "Kaşarlı Omlet", s: "Sosis Kızartma", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1005" },
+        "2": { d: "Çarşamba", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Karışık Pizza", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "1047" },
+        "3": { d: "Perşembe", a: "Sucuklu Omlet", s: "Mevsim Sebzeleri Söğüş", y: "Peynirli / Çikolatalı / Sosisli Milföy Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "815" },
+        "4": { d: "Cuma", a: "Haşlanmış Yumurta", s: "Patates Kızartması / Fırın Patates", y: "Simit", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
+        "5": { d: "Cumartesi", a: "Peynirli Omlet", s: "Menemen Sosu", y: "Pişi + Havuç-Turp-Yeşillik", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "835" },
+        "6": { d: "Pazar", a: "Haşlanmış Yumurta", s: "Karışık Kızartma", y: "Peynirli / Ispanaklı Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "1020" },
+        "7": { d: "Pazartesi", a: "Sade Omlet", s: "Patates Salatası / Patates Kavurması", y: "Zeytinli / Peynirli / Sade Açma", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1000" },
+        "8": { d: "Salı", a: "Haşlanmış Yumurta", s: "Mevsim Sebzeleri Söğüş", y: "Pankek + Tereyağ + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "725" },
+        "9": { d: "Çarşamba", a: "Menemen", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Çikolatalı / Sosisli Milföy Börek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "935" },
+        "10": { d: "Perşembe", a: "Haşlanmış Yumurta", s: "Salçalı Sosis", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "895" },
+        "11": { d: "Cuma", a: "Kaşarlı Omlet", s: "Haşlanmış Patates + Domates-Salatalık + Yeşillik", y: "Peynirli / Ispanaklı Börek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "990" },
+        "12": { d: "Cumartesi", a: "Haşlanmış Yumurta", s: "Domatesli Biber Kavurma", y: "Simit", e: "Krem Peynir, Zeytin, Ekmek, Çay", k: "735" },
+        "13": { d: "Pazar", a: "Sucuklu Omlet", s: "Haşlanmış Patates", y: "Mozaik Kek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "820" },
+        "14": { d: "Pazartesi", a: "Haşlanmış Yumurta", s: "Mevsim Sebzeleri Söğüş", y: "Sade Poğaça + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "755" },
+        "15": { d: "Salı", a: "Sade Omlet", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Çikolatalı / Sosisli Milföy Börek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "930" },
+        "16": { d: "Çarşamba", a: "Haşlanmış Yumurta", s: "Sosis Kızartma", y: "Simit", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "895" },
+        "17": { d: "Perşembe", a: "Peynirli Omlet veya Sebzeli Omlet", s: "Patates Salatası / Patates Kavurması", y: "Karışık Pizza", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "1020" },
+        "18": { d: "Cuma", a: "Haşlanmış Yumurta", s: "Karışık Kızartma", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "985" },
+        "19": { d: "Cumartesi", a: "Sucuklu Omlet", s: "Menemen Sosu", y: "Peynirli / Ispanaklı Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "980" },
+        "20": { d: "Pazar", a: "Haşlanmış Yumurta", s: "Patates Salatası / Patates Kavurması", y: "Pişi + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "955" },
+        "21": { d: "Pazartesi", a: "Kaşarlı Omlet", s: "Salçalı Sosis", y: "Zeytinli / Peynirli Açma", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "1025" },
+        "22": { d: "Salı", a: "Haşlanmış Yumurta", s: "Patates Kızartması / Fırın Patates", y: "Sade Kek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "855" },
+        "23": { d: "Çarşamba", a: "Menemen", s: "Sosis Kızartma", y: "Simit", e: "Krem Peynir, Zeytin, Ekmek, Çay", k: "875" },
+        "24": { d: "Perşembe", a: "Haşlanmış Yumurta + Havuç-Turp-Yeşillik", s: "Haşlanmış Patates", y: "Peynirli / Ispanaklı Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "875" },
+        "25": { d: "Cuma", a: "Sade Omlet", s: "Tepsi Kumpir", y: "Sade Poğaça + Tereyağ + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "-" },
+        "26": { d: "Cumartesi", a: "Haşlanmış Yumurta", s: "Mevsim Sebzeleri Söğüş", y: "Pankek + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "-" },
+        "27": { d: "Pazar", a: "Peynirli Omlet", s: "Patates Salatası / Patates Kavurması", y: "Peynirli / Çikolatalı / Sosisli Milföy Börek", e: "Kaşar Peynir, Zeytin, Ekmek, Çay", k: "-" },
+        "28": { d: "Pazartesi", a: "Haşlanmış Yumurta", s: "Sosis Kızartma", y: "Peynirli / Dereotlu / Sade Poğaça", e: "Tulum / Kaşar Peyniri, Zeytin, Ekmek, Çay", k: "895" },
+        "29": { d: "Salı", a: "Sucuklu Omlet", s: "Patates Salatası / Patates Kavurması", y: "Pişi + Sürülebilir Çikolata / Tahin Pekmez / Reçel / Bal", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1070" },
+        "30": { d: "Çarşamba", a: "Haşlanmış Yumurta", s: "Domatesli Biber Kavurma", y: "Karışık Pizza", e: "Labne Peynir, Zeytin, Ekmek, Çay", k: "777" },
+        "31": { d: "Perşembe", a: "Kaşarlı Omlet", s: "Patates Kızartması / Fırın Patates", y: "Peynirli / Ispanaklı Börek", e: "Beyaz Peynir, Zeytin, Ekmek, Çay", k: "1100" }
     };
 
     // ========================================================
@@ -1356,7 +1358,7 @@
         const dataSet = currentMode === 'dinner' ? dinnerData : breakfastData;
         const d = dataSet[activeToday] || dataSet["1"];
 
-        document.getElementById('hero-date-title').innerText = `BUGÜN • ${activeToday} KASIM (${d.d})`;
+        document.getElementById('hero-date-title').innerText = `BUGÜN • ${activeToday} ARALIK (${d.d})`;
         document.getElementById('hero-kcal').innerText = d.k === "-" ? "⚡ Kalori Bilgisi Yok" : `⚡ ~${d.k} kkal`;
         
         const icon = currentMode === 'dinner' ? '🍲' : '🍳';
@@ -1387,15 +1389,15 @@
         calendar.innerHTML = '';
         const dataSet = mode === 'dinner' ? dinnerData : breakfastData;
 
-        // Kasım 2026 Pazar ile başlıyor -> Pzt, Sal, Çar, Per, Cum, Cmt için 6 boş kutu
-        for(let i=0; i<6; i++) {
+        // Aralık 2026 Salı ile başlıyor -> Pzt için 1 boş kutu
+        for(let i=0; i<1; i++) {
             const div = document.createElement('div');
             div.className = 'day-card empty-slot';
             calendar.appendChild(div);
         }
 
-        // 30 Gün
-        for(let day=1; day<=30; day++) {
+        // 31 Gün
+        for(let day=1; day<=31; day++) {
             const data = dataSet[day];
             const isToday = (day === activeToday);
 
@@ -1420,7 +1422,7 @@
         const d = mode === 'dinner' ? dinnerData[day] : breakfastData[day];
 
         document.getElementById('m-date').innerText = day < 10 ? '0' + day : day;
-        document.getElementById('m-day').innerText = `${d.d} • Kasım 2026`;
+        document.getElementById('m-day').innerText = `${d.d} • Aralık 2026`;
 
         const details = document.getElementById('modal-details');
         details.innerHTML = mode === 'dinner' ? `
