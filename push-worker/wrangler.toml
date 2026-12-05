@@ -6,8 +6,6 @@ compatibility_date = "2026-12-01"
 MENU_URL = "https://kykyemek.vercel.app/menu.json"
 VAPID_SUBJECT = "mailto:ardautancak@gmail.com"
 
-# 06:00 UTC = 09:00 TR (Sabah Kahvaltı)
-# 13:00 UTC = 16:00 TR (Akşam Yemeği)
 [triggers]
 crons = ["0 6 * * *", "0 13 * * *"]
 

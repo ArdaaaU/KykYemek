@@ -304,7 +304,6 @@ export default {
       try {
         body = await request.json();
       } catch {
-        // Optional body
       }
 
       let payload;

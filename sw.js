@@ -1,11 +1,13 @@
-const CACHE_NAME = 'kyk-yemek-v11';
+const CACHE_NAME = 'kyk-yemek-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './assets/css/styles.css',
+  './assets/js/app.js',
   './menu.json',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,7 +33,6 @@ self.addEventListener('fetch', (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // menu.json için her zaman önce ağdan güncel veriyi dene
   if (reqUrl.pathname.endsWith('/menu.json')) {
     event.respondWith(
       fetch(event.request).then((networkResponse) => {
@@ -77,8 +78,8 @@ self.addEventListener('push', (event) => {
   const title = data.title || 'KYK Yemek Rehberi';
   const options = {
     body: data.body || 'Bugünkü KYK yemek menüsü hazır!',
-    icon: './icon-192.png',
-    badge: './icon-192.png',
+    icon: './assets/icons/icon-192.png',
+    badge: './assets/icons/icon-192.png',
     tag: data.tag || 'kyk-yemek-notification',
     renotify: true,
     vibrate: [100, 50, 100],
