@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyk-yemek-v10';
+const CACHE_NAME = 'kyk-yemek-v11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
