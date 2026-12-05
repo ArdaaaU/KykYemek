@@ -134,7 +134,7 @@ async function sendSinglePush(env, subscription, payload) {
       adminContact: env.VAPID_SUBJECT || 'mailto:ardautancak@gmail.com',
       options: {
         ttl: 3600 * 4,
-        urgency: 'normal',
+        urgency: 'high',
       },
     },
   });
