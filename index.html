@@ -178,6 +178,14 @@
 </header>
 
 <div class="container">
+    <div id="notify-update-strip" class="notify-update-strip" onclick="setupNotifications()" title="Bildirimleri açmak için dokunun">
+        <div class="notify-update-text">
+            <span class="notify-update-badge">🔔</span>
+            <span><strong>Bildirim sistemi güncellendi!</strong> 09:00 &amp; 16:00'da site kapalıyken de menü cebinde. <span style="opacity:0.8">(iOS'ta bildirim almak için sağ üstten ana ekrana eklemek gerekiyor.)</span></span>
+        </div>
+        <button class="notify-update-close" type="button" aria-label="Duyuruyu kapat" onclick="event.stopPropagation(); this.parentElement.style.display='none';">×</button>
+    </div>
+
     <div id="hero-card" class="hero-today-card" onclick="openTodayModal()" title="Detayları görmek için tıklayın">
         <div class="hero-badge-row">
             <div class="hero-live-badge">

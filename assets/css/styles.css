@@ -151,6 +151,62 @@ header {
     box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
 }
 
+.notify-update-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.notify-update-strip:hover {
+    border-color: #10b981;
+    transform: translateY(-1px);
+}
+.notify-update-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.4;
+    font-weight: 500;
+}
+.notify-update-text strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+.notify-update-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: rgba(16, 185, 129, 0.14);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+.notify-update-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    flex-shrink: 0;
+}
+.notify-update-close:hover {
+    color: var(--text-main);
+}
+
 .theme-world-toggle {
     --toggle-w: 84px;
     --toggle-h: 40px;
